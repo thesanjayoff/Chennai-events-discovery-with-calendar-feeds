@@ -2,6 +2,7 @@ import { db, newId, nowIso } from "../db";
 import { NEIGHBOURHOODS, CATEGORIES, VENUES, ORGANIZERS } from "./reference-data";
 import { generateDemoEvents, slugify } from "./generate";
 import { buildSearchBody } from "../search/transliterate";
+import { scanForDuplicates } from "../dedup";
 import { APP_CONFIG } from "@/config/app";
 
 function resetTables() {
@@ -9,6 +10,7 @@ function resetTables() {
     "events_fts", "event_history", "duplicate_candidates", "events",
     "sources", "collections", "seasons", "venues", "organizers",
     "categories", "neighbourhoods", "curator_submissions", "email_submissions",
+    "users", "reports",
   ];
   for (const t of tables) db.exec(`DELETE FROM ${t}`);
 }
@@ -192,7 +194,20 @@ export function seed() {
   insSource.run(newId("src"), "Margazhi Sabha Federation — season ICS", "ics", "https://example-sabha.in/events.ics", organizerIds.get("margazhi-sabha-federation") ?? null, "Permission recorded via email from the federation's secretary, 2026-10-02. See /admin/sources for the note.", nowIso());
   insSource.run(newId("src"), "Chennai Tech Guild — meetup RSS", "rss", "https://example-techguild.in/events.rss", organizerIds.get("chennai-tech-guild") ?? null, "Organizer opted in via the claimed-organization dashboard, 2026-11-10.", nowIso());
 
-  console.log(`Seeded ${generated.length} demo events, ${VENUES.length} venues, ${ORGANIZERS.length} organizers, ${NEIGHBOURHOODS.length} neighbourhoods.`);
+  // Demo admin/moderator accounts — sign in via /auth/login with these
+  // addresses, then enter the code logged to the server console (or shown
+  // on-screen in dev mode).
+  const insUser = db.prepare(`INSERT INTO users (id, email, role, display_name, created_at) VALUES (?, ?, ?, ?, ?)`);
+  insUser.run(newId("user"), "admin@nigazhvu.in", "admin", "Admin", nowIso());
+  insUser.run(newId("user"), "moderator@nigazhvu.in", "moderator", "Moderator", nowIso());
+
+  const dupResult = scanForDuplicates();
+
+  console.log(
+    `Seeded ${generated.length} demo events, ${VENUES.length} venues, ${ORGANIZERS.length} organizers, ${NEIGHBOURHOODS.length} neighbourhoods.`
+  );
+  console.log(`Duplicate scan: ${dupResult.found} candidate pairs found among ${dupResult.scanned} events.`);
+  console.log(`Demo accounts: admin@nigazhvu.in (admin), moderator@nigazhvu.in (moderator) — sign in with the OTP flow.`);
 }
 
 if (require.main === module) {

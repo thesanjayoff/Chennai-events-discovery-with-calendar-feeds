@@ -144,6 +144,7 @@ export interface Source {
   last_fetch_at: string | null;
   last_status: string | null;
   last_error: string | null;
+  error_count: number;
   event_count: number;
   poll_interval_minutes: number;
   created_at: string;

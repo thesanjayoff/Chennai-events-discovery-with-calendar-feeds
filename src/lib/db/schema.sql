@@ -103,6 +103,7 @@ CREATE TABLE IF NOT EXISTS sources (
   last_fetch_at TEXT,
   last_status TEXT,
   last_error TEXT,
+  error_count INTEGER NOT NULL DEFAULT 0,
   event_count INTEGER NOT NULL DEFAULT 0,
   poll_interval_minutes INTEGER NOT NULL DEFAULT 180,
   created_at TEXT NOT NULL
