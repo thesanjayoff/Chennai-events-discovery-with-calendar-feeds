@@ -20,6 +20,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
           <Link href="/map" className="hover:underline">{t("nav.map")}</Link>
           <Link href="/feeds" className="hover:underline">{t("nav.feeds")}</Link>
           <Link href="/submit" className="hover:underline">{t("nav.submit")}</Link>
+          <Link href="/dashboard" className="hover:underline">{t("nav.organizerDashboard")}</Link>
           <Link href="/about" className="hover:underline">{t("nav.about")}</Link>
         </nav>
         <div className="flex items-center gap-2">

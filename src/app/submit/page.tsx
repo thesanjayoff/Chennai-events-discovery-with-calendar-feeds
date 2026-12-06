@@ -30,7 +30,9 @@ export default async function SubmitPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
       <h1 className="text-2xl font-bold text-neutral-900">{t("submit.title")}</h1>
-      <p className="mt-1 text-neutral-600">{t("submit.underThreeMinutes")}</p>
+      <p className="mt-1 text-neutral-600">
+        {t("submit.underThreeMinutes")} Prefer email? <Link href="/email-in" className="underline">Forward it to us instead</Link>.
+      </p>
       <SubmitForm categories={categories} venueNames={venues.map((v) => v.name)} t={{
         titleEn: t("submit.titleEn"), titleTa: t("submit.titleTa"),
         descriptionEn: t("submit.descriptionEn"), descriptionTa: t("submit.descriptionTa"),
