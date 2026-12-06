@@ -176,6 +176,25 @@ export interface Collection {
   active: 0 | 1;
 }
 
+export interface DigestSubscription {
+  id: string;
+  email: string;
+  filter_json: string;
+  frequency: "daily" | "weekly";
+  unsubscribe_token: string;
+  confirmed: 0 | 1;
+  last_sent_at: string | null;
+  created_at: string;
+}
+
+export interface PushSubscriptionRow {
+  id: string;
+  endpoint: string;
+  keys_json: string;
+  filter_json: string;
+  created_at: string;
+}
+
 export function parseJsonArray<T = string>(value: string | null | undefined): T[] {
   if (!value) return [];
   try {

@@ -12,6 +12,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
           © {new Date().getFullYear()} {APP_NAME}. {locale === "ta" ? "விளம்பரம் இல்லை. கண்காணிப்பு இல்லை." : "No ads. No tracking."}
         </p>
         <div className="flex flex-wrap gap-4">
+          <Link href="/notifications" className="hover:underline">{locale === "ta" ? "அறிவிப்புகள்" : "Notifications"}</Link>
           <Link href="/about#privacy" className="hover:underline">{t("footer.privacy")}</Link>
           <Link href="/about#guidelines" className="hover:underline">{t("footer.guidelines")}</Link>
           <Link href="/about#api" className="hover:underline">{t("footer.api")}</Link>

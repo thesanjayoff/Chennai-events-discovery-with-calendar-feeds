@@ -24,6 +24,7 @@ import ReportButton from "@/components/ReportButton";
 import ShareButton from "@/components/ShareButton";
 import TicketLink from "@/components/TicketLink";
 import { assessTicketUrlRisk } from "@/lib/scam";
+import { fetchDayForecast } from "@/lib/weather";
 import { APP_CONFIG } from "@/config/app";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -71,6 +72,8 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   const jsonLd = eventJsonLd(event, venue, organizer);
   const venueLabel = venue ? pickLocalized(locale, venue.name_en, venue.name_ta) : null;
   const showFraudWarning = event.price_type !== "free" && organizer && organizer.verification_level === "unverified";
+  const forecast =
+    event.weather_dependent === 1 && venue?.lat && venue?.lng ? await fetchDayForecast(venue.lat, venue.lng, event.start_at) : null;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
@@ -108,7 +111,14 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
       {locale === "ta" && event.title_en && <p className="mt-1 text-neutral-500">{event.title_en}</p>}
 
       <p className="mt-4 text-lg text-neutral-800">{formatIst(event.start_at, locale)}</p>
-      {event.weather_dependent === 1 && <p className="text-sm text-amber-700">⛅ {t("event.weatherNote")}</p>}
+      {event.weather_dependent === 1 && (
+        <p className="text-sm text-amber-700">
+          ⛅{" "}
+          {forecast
+            ? `Forecast for ${forecast.date}: ${forecast.minC.toFixed(0)}–${forecast.maxC.toFixed(0)}°C, ${forecast.precipitationProbability}% chance of rain. This is an outdoor/weather-dependent event — check closer to the date.`
+            : t("event.weatherNote")}
+        </p>
+      )}
 
       {venueLabel && (
         <div className="mt-2 text-neutral-700">

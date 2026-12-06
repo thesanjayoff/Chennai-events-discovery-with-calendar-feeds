@@ -350,15 +350,24 @@ and real-world-data evaluation, which this environment could not supply.
 - Search re-scores the full `events_fts` table in JS rather than using a
   dedicated search engine — fine at demo scale (~300 events), a real
   concern past a few thousand.
-- No real email/SMS provider; OTP codes and email-in confirmation links are
-  shown directly in the UI/console instead of actually being sent.
+- No real email/SMS provider; OTP codes, email-in confirmation links, and
+  digest emails (`src/lib/digests.ts`) are shown directly in the UI/server
+  console instead of actually being sent. Digest *subscription* and the
+  digest *content generation* (filtering, date windowing, unsubscribe
+  tokens) are real and tested — only the final "send an email" step is a
+  stand-in. Browser push notifications (`src/lib/push.ts`, `/notifications`)
+  are fully real — VAPID keys, `PushManager.subscribe()`, delivery via
+  `web-push`, and automatic pruning of expired subscriptions (404/410) —
+  since that path needs no third-party account.
 - No LLM-based extraction augmentation (planned as pluggable, not built).
 - ActivityPub federation (explicitly a stretch goal in the brief) is not
   implemented.
 - Demo data (~295 events) is synthetic, deterministically seeded, and
   marked as such — it is not a claim about real Chennai event coverage.
-- Weather-awareness for `weather_dependent` outdoor events is modeled in
-  the schema but has no live forecast integration.
+- Weather-awareness for `weather_dependent` outdoor events now calls the
+  free, keyless Open-Meteo API (`src/lib/weather.ts`) live on the event
+  page, within its ~15-day forecast horizon; outside that window it falls
+  back to a generic "check closer to the date" note rather than guessing.
 - Transit integration is limited to generic OpenStreetMap directions links
   and the `nearest_metro`/`nearest_bus` text fields on venues; no deep link
   to a dedicated transit-planner project was available to wire up here.

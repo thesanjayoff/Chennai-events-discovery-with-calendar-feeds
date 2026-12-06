@@ -271,9 +271,10 @@ CREATE TABLE IF NOT EXISTS digest_subscriptions (
   id TEXT PRIMARY KEY,
   email TEXT NOT NULL,
   filter_json TEXT NOT NULL DEFAULT '{}',
-  frequency TEXT NOT NULL DEFAULT 'weekly',
+  frequency TEXT NOT NULL DEFAULT 'weekly', -- daily | weekly
   unsubscribe_token TEXT UNIQUE NOT NULL,
   confirmed INTEGER NOT NULL DEFAULT 0,
+  last_sent_at TEXT,
   created_at TEXT NOT NULL
 );
 

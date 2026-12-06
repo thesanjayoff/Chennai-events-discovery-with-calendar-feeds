@@ -11,6 +11,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <Link href="/admin/duplicates" className="block rounded-lg px-3 py-2 font-medium text-neutral-700 hover:bg-neutral-100">Duplicates</Link>
         <Link href="/admin/reports" className="block rounded-lg px-3 py-2 font-medium text-neutral-700 hover:bg-neutral-100">Reports</Link>
         <Link href="/admin/sources" className="block rounded-lg px-3 py-2 font-medium text-neutral-700 hover:bg-neutral-100">Feed sources</Link>
+        <Link href="/admin/notifications" className="block rounded-lg px-3 py-2 font-medium text-neutral-700 hover:bg-neutral-100">Notifications</Link>
         <Link href="/admin/organizers" className="block rounded-lg px-3 py-2 font-medium text-neutral-700 hover:bg-neutral-100">Organizers</Link>
         <Link href="/admin/audit-log" className="block rounded-lg px-3 py-2 font-medium text-neutral-700 hover:bg-neutral-100">Audit log</Link>
       </nav>

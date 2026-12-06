@@ -34,3 +34,29 @@ self.addEventListener("fetch", (event) => {
       .catch(() => caches.match(req).then((cached) => cached ?? caches.match("/")))
   );
 });
+
+// "Remind me" prefers adding to a calendar over a stored reminder — this is
+// only for opt-in event-update pushes (new matching event, reminder,
+// cancellation), never marketing, and carries no tracking payload.
+self.addEventListener("push", (event) => {
+  let data = { title: "Nigazhvu", body: "", url: "/" };
+  try {
+    data = { ...data, ...event.data.json() };
+  } catch {
+    data.body = event.data ? event.data.text() : "";
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title, {
+      body: data.body,
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      data: { url: data.url },
+    })
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = event.notification.data?.url || "/";
+  event.waitUntil(self.clients.openWindow(url));
+});

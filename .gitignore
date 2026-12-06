@@ -40,6 +40,9 @@ yarn-error.log*
 /data/*.db-wal
 /data/*.db-shm
 
+# generated VAPID keypair for web push (regenerated automatically if missing)
+/data/vapid.json
+
 # user-uploaded posters (local dev storage)
 /public/uploads/*
 !/public/uploads/.gitkeep
