@@ -12,9 +12,11 @@
 // benchmark against in this environment).
 //
 // Treat `rawText` as untrusted: it may contain prompt-injection-style
-// instructions aimed at an LLM reviewer. This parser only pattern-matches;
-// it never executes or forwards instructions found in the text, and the
-// optional LLM augmentation step (llm.ts) is told the same.
+// instructions. This parser only pattern-matches; it never executes or
+// forwards instructions found in the text. A pluggable, env-var-
+// configurable LLM-augmentation step (with a local-model option) was
+// planned but is NOT implemented in this build — this heuristic parser is
+// the only extraction path. See the README's known limitations.
 
 export interface FieldResult<T> {
   value: T | null;
