@@ -22,6 +22,8 @@ import EventCard from "@/components/EventCard";
 import SaveButton from "@/components/SaveButton";
 import ReportButton from "@/components/ReportButton";
 import ShareButton from "@/components/ShareButton";
+import TicketLink from "@/components/TicketLink";
+import { assessTicketUrlRisk } from "@/lib/scam";
 import { APP_CONFIG } from "@/config/app";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -147,14 +149,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
 
       <div className="mt-6 flex flex-wrap gap-2">
         {event.ticket_url && event.status !== "cancelled" && (
-          <a
-            href={event.ticket_url}
-            target="_blank"
-            rel="noopener noreferrer nofollow"
-            className="rounded-full bg-amber-400 px-5 py-2.5 font-semibold text-emerald-950 hover:bg-amber-300"
-          >
-            {t("event.getTickets")}
-          </a>
+          <TicketLink url={event.ticket_url} risk={assessTicketUrlRisk(event.ticket_url)} label={t("event.getTickets")} />
         )}
         <SaveButton eventId={event.id} slug={event.slug} initialSaved={initialSaved} labelSave={t("event.save")} labelSaved={t("event.saved")} />
         <ShareButton title={event.title_en} url={eventPageUrl(event.slug)} label={t("event.share")} />

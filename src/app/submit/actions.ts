@@ -6,6 +6,7 @@ import { recognizePosterText } from "@/lib/extraction/ocr";
 import { extractFromText, type ExtractionResult } from "@/lib/extraction/parse";
 import { buildSearchBody } from "@/lib/search/transliterate";
 import { listVenues, getCategoryBySlug } from "@/lib/data/queries";
+import { assessTicketUrlRisk } from "@/lib/scam";
 import { redirect } from "next/navigation";
 
 export interface ExtractResponse {
@@ -136,7 +137,12 @@ export async function submitEventAction(formData: FormData) {
   const uid = `${id}@${siteHost}`;
   const slug = `${titleEn.toLowerCase().replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-")}-${id.slice(-6)}`;
   const recurrenceRule = recurring && recurDays.length ? `FREQ=WEEKLY;BYDAY=${recurDays.join(",")}` : null;
-  const moderationStatus = organizer?.verification_level === "trusted_partner" ? "approved" : "pending";
+  const riskyTicketLink = priceType !== "free" && assessTicketUrlRisk(ticketUrl || null).risky;
+  const moderationStatus = riskyTicketLink
+    ? "flagged"
+    : organizer?.verification_level === "trusted_partner"
+      ? "approved"
+      : "pending";
 
   db.prepare(`
     INSERT INTO events (
